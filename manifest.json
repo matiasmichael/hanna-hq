@@ -1,0 +1,13 @@
+{
+  "name": "Hanna's HQ",
+  "short_name": "HQ 🌊",
+  "description": "Hanna's personal headquarters",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EE",
+  "theme_color": "#FF6B6B",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

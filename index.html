@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Hanna HQ"/>
+<link rel="manifest" href="/manifest.json"/>
+<title>Hanna's HQ ☀️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#FFF8EE;
+  --bg2:#FFF3E0;
+  --white:#FFFFFF;
+  --border:rgba(0,0,0,0.07);
+  --border2:rgba(0,0,0,0.12);
+  --text:#1A2540;
+  --dim:#5A6B85;
+  --muted:#A8B8C8;
+  --coral:#FF6B6B;
+  --teal:#00CEC9;
+  --gold:#FDCB6E;
+  --sky:#74B9FF;
+  --green:#00B894;
+  --purple:#A29BFE;
+  --pink:#FD79A8;
+  --orange:#E17055;
+  --shadow:0 2px 16px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* SUN GRADIENT HEADER */
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:200px;background:linear-gradient(180deg,rgba(253,203,110,0.15) 0%,transparent 100%);pointer-events:none;z-index:0;}
+
+/* LAYOUT */
+.app{display:flex;min-height:100vh;position:relative;z-index:1;}
+.sidebar{width:210px;background:var(--white);border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;gap:3px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;box-shadow:2px 0 12px rgba(0,0,0,0.04);}
+.main{flex:1;padding:28px 32px;overflow-y:auto;max-height:100vh;}
+
+/* LOGO */
+.logo{display:flex;align-items:center;gap:10px;padding:6px 10px;margin-bottom:22px;}
+.logo-icon{font-size:1.5rem;}
+.logo-text{font-size:1rem;font-weight:900;background:linear-gradient(135deg,var(--coral),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* NAV */
+.ng{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);padding:12px 10px 4px;}
+.nb{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;cursor:pointer;font-size:0.83rem;color:var(--dim);transition:all 0.2s;border:none;background:none;width:100%;text-align:left;}
+.nb:hover{background:var(--bg);color:var(--text);}
+.nb.on{font-weight:700;color:var(--text);}
+.ni{width:20px;text-align:center;font-size:1rem;}
+.live{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 2s infinite;margin-left:auto;box-shadow:0 0 6px var(--green);}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* SECTION */
+.sec{display:none;animation:rise 0.3s ease;}
+.sec.on{display:block;}
+@keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* PAGE HEADER */
+.ph{margin-bottom:26px;}
+.ph-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.ph h1{font-size:1.75rem;font-weight:900;letter-spacing:-0.5px;}
+.ph p{color:var(--dim);font-size:0.85rem;margin-top:5px;}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow);}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.gauto{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+
+/* STAT CHIPS */
+.stat-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.sc{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);flex:1;min-width:100px;}
+.sc-val{font-size:1.4rem;font-weight:900;line-height:1;}
+.sc-lbl{font-size:0.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;}
+
+/* AREA CARDS (overview) */
+.area-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:22px;cursor:pointer;transition:all 0.25s;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.area-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.area-card-top{height:4px;border-radius:20px 20px 0 0;position:absolute;top:0;left:0;right:0;}
+.ac-emoji{font-size:1.8rem;margin-bottom:10px;margin-top:6px;}
+.ac-name{font-size:1rem;font-weight:800;margin-bottom:3px;}
+.ac-sub{font-size:0.76rem;color:var(--dim);line-height:1.5;}
+.ac-bar-bg{height:5px;background:var(--bg);border-radius:999px;margin-top:12px;overflow:hidden;}
+.ac-bar-fill{height:100%;border-radius:999px;}
+
+/* TODAY BANNER */
+.today-banner{background:linear-gradient(135deg,var(--coral),var(--gold));border-radius:20px;padding:20px 24px;margin-bottom:22px;color:white;box-shadow:0 8px 24px rgba(255,107,107,0.25);}
+.tb-label{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:0.85;margin-bottom:10px;}
+.tb-stats{display:flex;gap:24px;flex-wrap:wrap;}
+.tbs{display:flex;flex-direction:column;}
+.tbs-v{font-size:1.2rem;font-weight:900;}
+.tbs-l{font-size:0.67rem;opacity:0.75;text-transform:uppercase;letter-spacing:0.5px;margin-top:1px;}
+
+/* PROGRESS BAR */
+.pr{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.pr-lbl{font-size:0.78rem;color:var(--dim);width:70px;flex-shrink:0;}
+.pr-bg{flex:1;height:8px;background:var(--bg);border-radius:999px;overflow:hidden;}
+.pr-fill{height:100%;border-radius:999px;}
+.pr-pct{font-size:0.78rem;font-weight:700;width:34px;text-align:right;}
+
+/* SECTION DIVIDER */
+.sd{font-size:0.67rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:20px 0 10px;}
+
+/* TASKS */
+.tl{display:flex;flex-direction:column;gap:8px;}
+.ti{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--white);border:1px solid var(--border);border-radius:14px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow);}
+.ti:hover{border-color:var(--border2);}
+.ti.done{opacity:0.38;}
+.tcb{width:18px;height:18px;border:2px solid var(--border2);border-radius:6px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.tcb.done{border-color:var(--green);background:var(--green);}
+.tcb.done::after{content:'✓';font-size:0.65rem;color:white;font-weight:900;}
+.tt{font-size:0.83rem;flex:1;color:var(--text);}
+.tt.done{text-decoration:line-through;}
+.ta{font-size:0.68rem;color:var(--muted);margin-top:2px;}
+
+/* TABS */
+.tabs{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap;}
+.tab{padding:6px 14px;border-radius:999px;font-size:0.78rem;border:1.5px solid var(--border);background:none;color:var(--dim);cursor:pointer;transition:all 0.2s;font-weight:500;}
+.tab:hover{border-color:var(--border2);color:var(--text);}
+.tab.on{border-color:transparent;color:white;font-weight:700;}
+
+/* GMAT GRAPH */
+.gmat-history{display:flex;align-items:flex-end;gap:10px;height:100px;padding:0 4px;}
+.gh-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.gh-bar{width:100%;border-radius:8px 8px 0 0;min-height:6px;}
+.gh-score{font-size:0.75rem;font-weight:700;}
+.gh-date{font-size:0.62rem;color:var(--muted);}
+.gh-target{border:2px dashed var(--green) !important;background:rgba(0,184,148,0.08) !important;}
+
+/* GMAT LOG */
+.qlog{display:flex;flex-direction:column;gap:6px;}
+.qrow{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:0.8rem;}
+.qnum{color:var(--muted);width:28px;font-weight:600;}
+.qtype{flex:1;color:var(--dim);}
+.qresult{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;}
+.q-ok{background:rgba(0,184,148,0.15);color:var(--green);}
+.q-err{background:rgba(255,107,107,0.15);color:var(--coral);}
+
+/* HOURS MONTH */
+.month-row{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bg);border-radius:14px;margin-bottom:8px;}
+.mr-month{font-size:0.85rem;font-weight:700;width:80px;flex-shrink:0;}
+.mr-bar-bg{flex:1;height:10px;background:rgba(0,0,0,0.06);border-radius:999px;overflow:hidden;}
+.mr-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple),var(--pink));}
+.mr-val{font-size:0.82rem;font-weight:700;width:44px;text-align:right;color:var(--purple);}
+
+/* CRM */
+.person-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:all 0.2s;}
+.person-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.pa{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.pname{font-size:0.92rem;font-weight:800;}
+.prole{font-size:0.73rem;color:var(--dim);margin-top:2px;}
+.pnotes{font-size:0.75rem;color:var(--dim);margin-top:8px;line-height:1.6;}
+.plast{font-size:0.68rem;color:var(--muted);margin-top:8px;}
+
+/* ADD BTN */
+.add-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:12px;font-size:0.82rem;font-weight:700;cursor:pointer;border:none;color:white;box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;}
+.add-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,0.2);}
+
+/* BADGE */
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.7rem;font-weight:700;}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.overlay.hide{display:none;}
+.modal{background:var(--white);border-radius:24px;padding:28px;width:100%;max-width:440px;max-height:88vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,0.18);}
+.modal h3{font-size:1.1rem;font-weight:800;margin-bottom:18px;}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:0.72rem;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:10px 13px;color:var(--text);font-size:0.85rem;font-family:inherit;outline:none;transition:border 0.2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--coral);}
+.fg textarea{resize:vertical;min-height:72px;}
+.mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;}
+.btn{padding:9px 22px;border-radius:12px;font-size:0.83rem;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;}
+.btn-p{background:linear-gradient(135deg,var(--coral),var(--gold));color:white;box-shadow:0 4px 12px rgba(255,107,107,0.3);}
+.btn-g{background:var(--bg);color:var(--dim);}
+
+/* LEARNING TOPICS */
+.topic-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:all 0.2s;}
+.topic-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.tc-icon{font-size:1.5rem;margin-bottom:8px;}
+.tc-name{font-size:0.88rem;font-weight:800;margin-bottom:3px;}
+.tc-desc{font-size:0.74rem;color:var(--dim);line-height:1.5;}
+.tc-count{font-size:0.7rem;font-weight:600;margin-top:8px;}
+
+/* GROWTH CARD */
+.growth-session{background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:8px;}
+.gs-coach{font-size:0.82rem;font-weight:700;margin-bottom:4px;}
+.gs-insight{font-size:0.78rem;color:var(--dim);line-height:1.6;}
+
+@media(max-width:680px){
+  .sidebar{display:none;}
+  .g4{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:1fr 1fr;}
+  .g2{grid-template-columns:1fr;}
+  .main{padding:20px 16px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo"><div class="logo-icon">☀️</div><div class="logo-text">Hanna's HQ</div></div>
+
+  <div class="ng">Home</div>
+  <button class="nb on" data-sec="overview" onclick="go('overview',this)"><span class="ni">🏖️</span>Overview<div class="live"></div></button>
+
+  <div class="ng">Study</div>
+  <button class="nb" data-sec="gmat" onclick="go('gmat',this)"><span class="ni">🎯</span>GMAT</button>
+  <button class="nb" data-sec="stanford" onclick="go('stanford',this)"><span class="ni">🎓</span>Stanford App</button>
+
+  <div class="ng">Work & Growth</div>
+  <button class="nb" data-sec="jjdc" onclick="go('jjdc',this)"><span class="ni">💼</span>JJDC + VC</button>
+  <button class="nb" data-sec="growth" onclick="go('growth',this)"><span class="ni">🌱</span>Personal Growth</button>
+
+  <div class="ng">Daily</div>
+  <button class="nb" data-sec="english" onclick="go('english',this)"><span class="ni">🇬🇧</span>English</button>
+  <button class="nb" data-sec="health" onclick="go('health',this)"><span class="ni">💚</span>Health</button>
+  <button class="nb" data-sec="learning" onclick="go('learning',this)"><span class="ni">🧠</span>Learning</button>
+
+  <div class="ng">People & Tasks</div>
+  <button class="nb" data-sec="people" onclick="go('people',this)"><span class="ni">👥</span>My People</button>
+  <button class="nb" data-sec="tasks" onclick="go('tasks',this)"><span class="ni">✅</span>Tasks</button>
+  <button class="nb" data-sec="agents" onclick="go('agents',this)"><span class="ni">🤖</span>Agents</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ── OVERVIEW ──────────────────────────────────────── -->
+<div class="sec on" id="sec-overview">
+  <div class="ph">
+    <h1>Good evening, Hanna ☀️</h1>
+    <p>Sunday, March 15, 2026 · You had a strong day</p>
+  </div>
+
+  <div class="today-banner">
+    <div class="tb-label">Today's highlights</div>
+    <div class="tb-stats">
+      <div class="tbs"><div class="tbs-v">85%</div><div class="tbs-l">GMAT</div></div>
+      <div class="tbs"><div class="tbs-v">11/13</div><div class="tbs-l">Questions</div></div>
+      <div class="tbs"><div class="tbs-v">3h 45m</div><div class="tbs-l">JJDC</div></div>
+      <div class="tbs"><div class="tbs-v">Day 1 ✓</div><div class="tbs-l">English</div></div>
+      <div class="tbs"><div class="tbs-v">Day 3</div><div class="tbs-l">Attent</div></div>
+    </div>
+  </div>
+
+  <div class="g3" style="margin-bottom:16px;">
+    <div class="area-card" onclick="go('gmat',null)">
+      <div class="area-card-top" style="background:linear-gradient(90deg,var(--coral),var(--gold));"></div>
+      <div class="ac-emoji">🎯</div>
+      <div class="ac-name">GMAT</div>
+      <div class="ac-sub">625 → 700+ · May–June 2026</div>
+      <div class="ac-bar-bg"><div class="ac-bar-fill" style="width:63%;background:linear-gradient(90deg,var(--coral),var(--gold));"></div></div>
+    </div>
+    <div class="area-card" onclick="go('stanford',null)">
+      <div class="area-card-top" style="background:linear-gradient(90deg,var(--sky),var(--teal));"></div>
+      <div class="ac-emoji">🎓</div>
+      <div class="ac-name">Stanford App</div>
+      <div class="ac-sub">R1 September 2026 · Essays next</div>
+      <div class="ac-bar-bg"><div class="ac-bar-fill" style="width:10%;background:linear-gradient(90deg,var(--sky),var(--teal));"></div></div>
+    </div>
+    <div class="area-card" onclick="go('jjdc',null)">
+      <div class="area-card-top" style="background:linear-gradient(90deg,var(--purple),var(--pink));"></div>
+      <div class="ac-emoji">💼</div>
+      <div class="ac-name">JJDC</div>
+      <div class="ac-sub">3.75h today · 21h/week target</div>
+      <div class="ac-bar-bg"><div class="ac-bar-fill" style="width:18%;background:linear-gradient(90deg,var(--purple),var(--pink));"></div></div>
+    </div>
+    <div class="area-card" onclick="go('english',null)">
+      <div class="area-card-top" style="background:linear-gradient(90deg,var(--gold),var(--orange));"></div>
+      <div class="ac-emoji">🇬🇧</div>
+      <div class="ac-name">English</div>
+      <div class="ac-sub">Day 1 streak · a/an done ✅</div>
+      <div class="ac-bar-bg"><div class="ac-bar-fill" style="width:3%;background:var(--gold);"></div></div>
+    </div>
+    <div class="area-card" onclick="go('health',null)">
+      <div class="area-card-top" style="background:linear-gradient(90deg,var(--green),var(--teal));"></div>
+      <div class="ac-emoji">💚</div>
+      <div class="ac-name">Health</div>
+      <div class="ac-sub">Vitamins · Attent Day 3 · Workout 0/3</div>
+      <div class="ac-bar-bg"><div class="ac-bar-fill" style="width:50%;background:linear-gradient(90deg,var(--green),var(--teal));"></div></div>
+    </div>
+    <div class="area-card" onclick="go('growth',null)">
+      <div class="area-card-top" style="background:linear-gradient(90deg,var(--teal),var(--sky));"></div>
+      <div class="ac-emoji">🌱</div>
+      <div class="ac-name">Personal Growth</div>
+      <div class="ac-sub">Coaching · Self-development</div>
+      <div class="ac-bar-bg"><div class="ac-bar-fill" style="width:35%;background:linear-gradient(90deg,var(--teal),var(--sky));"></div></div>
+    </div>
+  </div>
+
+  <div class="sd">Open this week</div>
+  <div class="tl" id="overview-focus"></div>
+</div>
+
+<!-- ── GMAT ──────────────────────────────────────────── -->
+<div class="sec" id="sec-gmat">
+  <div class="ph">
+    <h1>GMAT 🎯</h1>
+    <p>Score journey · Daily practice · Error patterns · Accountability</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="sc-val" style="color:var(--coral)">625</div><div class="sc-lbl">Current</div></div>
+    <div class="sc"><div class="sc-val" style="color:var(--green)">700+</div><div class="sc-lbl">Target</div></div>
+    <div class="sc"><div class="sc-val" style="color:var(--gold)">85%</div><div class="sc-lbl">Today</div></div>
+    <div class="sc"><div class="sc-val" style="color:var(--sky)">11/13</div><div class="sc-lbl">Questions</div></div>
+    <div class="sc"><div class="sc-val" style="color:var(--purple)">May–Jun</div><div class="sc-lbl">Exam window</div></div>
+  </div>
+
+  <div class="g2" style="margin-bottom:16px;">
+    <div class="card">
+      <div class="sd" style="margin-top:0;">Score History</div>
+      <div class="gmat-history">
+        <div class="gh-wrap">
+          <div class="gh-score" style="color:var(--muted)">580</div>
+          <div class="gh-bar" style="height:46%;background:var(--bg);border:2px solid var(--border);border-radius:8px 8px 0 0;"></div>
+          <div class="gh-date">Practice</div>
+        </div>
+        <div class="gh-wrap">
+          <div class="gh-score" style="color:var(--orange)">615</div>
+          <div class="gh-bar" style="height:65%;background:linear-gradient(180deg,var(--orange),var(--gold));"></div>
+          <div class="gh-date">Attempt 1</div>
+        </div>
+        <div class="gh-wrap">
+          <div class="gh-score" style="color:var(--coral)">625</div>
+          <div class="gh-bar" style="height:72%;background:linear-gradient(180deg,var(--coral),var(--orange));"></div>
+          <div class="gh-date">Attempt 2</div>
+        </div>
+        <div class="gh-wrap">
+          <div class="gh-score" style="color:var(--green)">700</div>
+          <div class="gh-bar gh-target" style="height:100%;"></div>
+          <div class="gh-date">Target 🎯</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sd" style="margin-top:0;">Today's accuracy</div>
+      <div class="pr"><div class="pr-lbl">RC</div><div class="pr-bg"><div class="pr-fill" style="width:82%;background:linear-gradient(90deg,var(--coral),var(--gold));"></div></div><div class="pr-pct" style="color:var(--coral)">82%</div></div>
+      <div class="pr"><div class="pr-lbl">CR</div><div class="pr-bg"><div class="pr-fill" style="width:100%;background:linear-gradient(90deg,var(--green),var(--teal));"></div></div><div class="pr-pct" style="color:var(--green)">100%</div></div>
+      <div class="pr" style="margin-bottom:0;"><div class="pr-lbl">Overall</div><div class="pr-bg"><div class="pr-fill" style="width:85%;background:linear-gradient(90deg,var(--gold),var(--green));"></div></div><div class="pr-pct" style="color:var(--gold)">85%</div></div>
+    </div>
+  </div>
+
+  <div class="sd">Today's Question Log — March 15</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div class="qlog">
+      <div class="qrow"><div class="qnum">Q29</div><div class="qtype">RC · Montreal Protocol — Inference ("suggests")</div><div class="qresult q-err">✗</div></div>
+      <div class="qrow"><div class="qnum">Q30</div><div class="qtype">RC · Montreal Protocol — Detail</div><div class="qresult q-ok">✓</div></div>
+      <div class="qrow"><div class="qnum">Q31</div><div class="qtype">RC · Montreal Protocol — Inference</div><div class="qresult q-ok">✓</div></div>
+      <div class="qrow"><div class="qnum">Q32</div><div class="qtype">RC · IT Productivity — Primary purpose</div><div class="qresult q-err">✗</div></div>
+      <div class="qrow"><div class="qnum">Q33–39</div><div class="qtype">RC · IT Productivity — 7 questions</div><div class="qresult q-ok">✓</div></div>
+      <div class="qrow"><div class="qnum">CR-9</div><div class="qtype">CR · Assumption</div><div class="qresult q-ok">✓</div></div>
+      <div class="qrow"><div class="qnum">CR-13</div><div class="qtype">CR · Assumption</div><div class="qresult q-ok">✓</div></div>
+    </div>
+  </div>
+
+  <div class="sd">Error Patterns</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="background:rgba(255,107,107,0.07);border:1px solid rgba(255,107,107,0.15);border-radius:12px;padding:12px 14px;">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--coral);margin-bottom:4px;">⚠️ RC "Suggests" / Inference</div>
+        <div style="font-size:0.78rem;color:var(--dim);line-height:1.6;">Choosing psychological or feeling-based answers when the passage uses factual/economic evidence. Q29 today: answered B (psychological) instead of D (economic).</div>
+        <div style="font-size:0.75rem;color:var(--coral);margin-top:6px;font-weight:600;">Fix: Always ask "what does the PASSAGE say?" not "what feels right?"</div>
+      </div>
+      <div style="background:rgba(255,107,107,0.07);border:1px solid rgba(255,107,107,0.15);border-radius:12px;padding:12px 14px;">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--coral);margin-bottom:4px;">⚠️ RC "Primarily concerned with"</div>
+        <div style="font-size:0.78rem;color:var(--dim);line-height:1.6;">Choosing "debate structure" when the passage is actually explaining unexpected findings. Q32 today: B (debate) vs correct C (explanatory).</div>
+        <div style="font-size:0.75rem;color:var(--coral);margin-top:6px;font-weight:600;">Fix: Identify what the AUTHOR is doing, not just what's in the passage.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sd">Open Tasks</div>
+  <div class="tl" id="gmat-tasks"></div>
+</div>
+
+<!-- ── STANFORD ──────────────────────────────────────── -->
+<div class="sec" id="sec-stanford">
+  <div class="ph"><h1>Stanford Application 🎓</h1><p>Stanford GSB · R1 September 2026 · Essays in your voice</p></div>
+
+  <div class="g2" style="margin-bottom:16px;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:2.5rem;font-weight:900;color:var(--sky)">170</div>
+      <div style="font-size:0.75rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;">Days to R1 Deadline</div>
+    </div>
+    <div class="card">
+      <div class="sd" style="margin-top:0;">Schools</div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:0.82rem;">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:1rem;">🌲</span><strong>Stanford GSB</strong><span class="badge" style="background:rgba(255,107,107,0.1);color:var(--coral);margin-left:auto;">Primary</span></div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--dim);"><span>🏛️</span>Harvard Business</div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--dim);"><span>⚡</span>MIT Sloan</div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--dim);"><span>📐</span>Wharton</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sd">Your Stories</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div style="font-size:0.82rem;color:var(--dim);line-height:2;">
+      🏥 MCI — early career defining experience<br>
+      💉 JJDC — VC career, Edna + Gilad, the pivot decision<br>
+      💃 Dance studio at 15 — building something from nothing<br>
+      🧠 Brother's mental health journey — why mental health matters<br>
+      🎮 Game of Life — framework she and Michael built
+    </div>
+  </div>
+
+  <div class="sd">Open Tasks</div>
+  <div class="tl" id="stanford-tasks"></div>
+</div>
+
+<!-- ── JJDC ────────────────────────────────────────────── -->
+<div class="sec" id="sec-jjdc">
+  <div class="ph"><h1>JJDC + VC 💼</h1><p>21h/week · VC mastery · Filling the gaps · Monthly tracking</p></div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="sc-val" style="color:var(--purple)">3.75h</div><div class="sc-lbl">This week (Sun)</div></div>
+    <div class="sc"><div class="sc-val" style="color:var(--pink)">21h</div><div class="sc-lbl">Weekly target</div></div>
+    <div class="sc"><div class="sc-val" style="color:var(--teal)">~15h</div><div class="sc-lbl">March so far</div></div>
+  </div>
+
+  <div class="sd">Monthly Hours</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div id="monthly-hours">
+      <div class="month-row"><div class="mr-month">March '26</div><div class="mr-bar-bg"><div class="mr-bar-fill" style="width:18%;"></div></div><div class="mr-val">~15h</div></div>
+      <div class="month-row" style="opacity:0.4;"><div class="mr-month">Feb '26</div><div class="mr-bar-bg"><div class="mr-bar-fill" style="width:0%;"></div></div><div class="mr-val">—</div></div>
+    </div>
+    <button class="add-btn" style="background:linear-gradient(135deg,var(--purple),var(--pink));margin-top:10px;font-size:0.78rem;padding:7px 14px;" onclick="logHours()">+ Log hours</button>
+  </div>
+
+  <div class="sd">Today's Meetings</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.83rem;">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:1rem;">🟣</span><div style="flex:1;">Edna</div><div style="color:var(--dim);">1h 30m</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:1rem;">🟣</span><div style="flex:1;">Team standup</div><div style="color:var(--dim);">45m</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;">
+        <span style="font-size:1rem;">🟣</span><div style="flex:1;">Amir Blatt</div><div style="color:var(--dim);">1h 30m</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sd">VC Learning — Today</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div style="font-size:0.82rem;color:var(--dim);line-height:1.9;">
+      🔬 Ophthalmology deep dive: Retinal disorders ($18B, 9% CAGR), cataracts ($9B), ForSight Robotics 🇮🇱 ($125M Series B June 2025)<br>
+      🏥 Key exits: EyeBio→Merck ($3B), LENSAR→Alcon ($430M)<br>
+      💡 Personal insight: 50% in gives you outsider-insider clarity. Use it.
+    </div>
+  </div>
+
+  <div class="sd">Open Tasks</div>
+  <div class="tl" id="jjdc-tasks"></div>
+</div>
+
+<!-- ── PERSONAL GROWTH ────────────────────────────────── -->
+<div class="sec" id="sec-growth">
+  <div class="ph"><h1>Personal Growth 🌱</h1><p>Becoming a better you — coaching, self-awareness, development</p></div>
+
+  <div class="g2" style="margin-bottom:16px;">
+    <div class="card">
+      <div class="sd" style="margin-top:0;">Coaching</div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:0.83rem;">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg);border-radius:12px;">
+          <span style="font-size:1.2rem;">🌿</span>
+          <div>
+            <div style="font-weight:700;">Michal Ziv</div>
+            <div style="font-size:0.73rem;color:var(--dim);">Life coach · Weekly sessions</div>
+          </div>
+          <span class="badge" style="background:rgba(0,184,148,0.1);color:var(--green);margin-left:auto;">Weekly</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg);border-radius:12px;">
+          <span style="font-size:1.2rem;">🧭</span>
+          <div>
+            <div style="font-weight:700;">Alan Cahn</div>
+            <div style="font-size:0.73rem;color:var(--dim);">Executive coach · Deep trust</div>
+          </div>
+          <span class="badge" style="background:rgba(116,185,255,0.1);color:var(--sky);margin-left:auto;">Occasional</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sd" style="margin-top:0;">Growth Areas</div>
+      <div style="display:flex;flex-direction:column;gap:7px;font-size:0.8rem;color:var(--dim);line-height:1.6;">
+        <div>🧠 Mental health — personal topic, potential MBA focus</div>
+        <div>🗣️ Communication & confidence in English</div>
+        <div>💡 VC + finance — building foundation knowledge</div>
+        <div>🎯 Focus & consistency under stress (war context)</div>
+        <div>🌊 Managing energy across multiple big projects</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sd">Recent Session Insights</div>
+  <div class="card" style="margin-bottom:16px;" id="growth-insights">
+    <div class="growth-session">
+      <div class="gs-coach">Michal Ziv — this week</div>
+      <div class="gs-insight">Add your key insight from your last session here.</div>
+    </div>
+    <button class="add-btn" style="background:linear-gradient(135deg,var(--teal),var(--sky));margin-top:10px;font-size:0.78rem;padding:7px 14px;" onclick="document.getElementById('insight-modal').classList.remove('hide')">+ Add insight</button>
+  </div>
+
+  <div class="sd">Open Tasks</div>
+  <div class="tl" id="growth-tasks"></div>
+</div>
+
+<!-- ── ENGLISH ────────────────────────────────────────── -->
+<div class="sec" id="sec-english">
+  <div class="ph"><h1>English 🇬🇧</h1><p>From "correct" to natural · Daily lessons + vocabulary</p></div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="sc-val" style="color:var(--gold)">1</div><div class="sc-lbl">Day streak</div></div>
+    <div class="sc"><div class="sc-val" style="color:var(--orange)">Week 1</div><div class="sc-lbl">Articles</div></div>
+    <div class="sc"><div class="sc-val" style="color:var(--green)">3/3 ✅</div><div class="sc-lbl">Practice today</div></div>
+  </div>
+
+  <div class="sd">Curriculum — Week 1: Articles</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="width:26px;height:26px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:white;flex-shrink:0;">1</div>
+        <div style="flex:1;font-size:0.84rem;">"a" vs "an"</div>
+        <span style="font-size:0.72rem;color:var(--green);font-weight:700;">✅ Done</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="width:26px;height:26px;background:rgba(253,203,110,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:var(--gold);flex-shrink:0;">2</div>
+        <div style="flex:1;font-size:0.84rem;color:var(--dim);">When to use "the"</div>
+        <span style="font-size:0.72rem;color:var(--muted);">Tomorrow</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="width:26px;height:26px;background:var(--bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:var(--muted);flex-shrink:0;">3</div>
+        <div style="flex:1;font-size:0.84rem;color:var(--muted);">No article — general statements</div>
+        <span style="font-size:0.72rem;color:var(--muted);">Day 3</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;padding:10px 0;">
+        <div style="width:26px;height:26px;background:var(--bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:var(--muted);flex-shrink:0;">4</div>
+        <div style="flex:1;font-size:0.84rem;color:var(--muted);">Israeli mistakes with articles</div>
+        <span style="font-size:0.72rem;color:var(--muted);">Day 4</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sd">Vocabulary</div>
+  <div class="card">
+    <div style="font-size:0.83rem;color:var(--dim);line-height:1.8;margin-bottom:12px;">
+      📤 Export your Quizlet deck as CSV → send it to Terra → I'll load everything in here and give you daily practice from YOUR words. No more app-switching.
+    </div>
+    <div style="background:var(--bg);border-radius:12px;padding:12px 14px;font-size:0.8rem;color:var(--dim);">
+      💡 <strong style="color:var(--text);">How to export from Quizlet:</strong> Open your set → ··· menu → Export → Copy text → send to me in chat
+    </div>
+  </div>
+</div>
+
+<!-- ── HEALTH ──────────────────────────────────────────── -->
+<div class="sec" id="sec-health">
+  <div class="ph"><h1>Health & Wellbeing 💚</h1><p>Physical health · vitamins · workouts · mental health</p></div>
+
+  <div class="g3" style="margin-bottom:16px;">
+    <div class="card" style="text-align:center;"><div style="font-size:1.5rem;margin-bottom:6px;">💊</div><div style="font-size:0.9rem;font-weight:700;">Attent</div><div style="font-size:0.75rem;color:var(--teal);font-weight:700;margin-top:3px;">Day 3</div></div>
+    <div class="card" style="text-align:center;"><div style="font-size:1.5rem;margin-bottom:6px;">🏃‍♀️</div><div style="font-size:0.9rem;font-weight:700;">Workouts</div><div style="font-size:0.75rem;color:var(--muted);margin-top:3px;">0 / 3 this week</div></div>
+    <div class="card" style="text-align:center;"><div style="font-size:1.5rem;margin-bottom:6px;">🧠</div><div style="font-size:0.9rem;font-weight:700;">Mental</div><div style="font-size:0.75rem;color:var(--sky);font-weight:600;margin-top:3px;">Session this week</div></div>
+  </div>
+
+  <div class="sd">Daily Vitamins</div>
+  <div class="card" style="margin-bottom:16px;">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem;">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span>✅</span><div style="flex:1;">Magnesium</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span>✅</span><div style="flex:1;">Probiotics</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span>⚠️</span><div style="flex:1;">Vitamin C</div><div style="font-size:0.72rem;color:var(--coral);font-weight:600;">NOT with Attent — 2h apart</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;">
+        <span>💊</span><div style="flex:1;">Iron</div><div style="font-size:0.72rem;color:var(--dim);">Empty stomach, morning</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sd">Mental Health</div>
+  <div class="card">
+    <div style="font-size:0.83rem;color:var(--dim);line-height:1.8;">
+      Mental health is a significant personal topic — both in her life and as a reason for the MBA. Weekly sessions with Michal Ziv. This space is for tracking mood, energy, stress, and insights on the journey. 🌿
+    </div>
+  </div>
+</div>
+
+<!-- ── LEARNING ────────────────────────────────────────── -->
+<div class="sec" id="sec-learning">
+  <div class="ph"><h1>Learning 🧠</h1><p>Curiosity · Daily updates · Books · Research · Topics</p></div>
+
+  <div class="sd">Topics</div>
+  <div class="gauto" style="margin-bottom:20px;" id="topics-grid">
+    <div class="topic-card">
+      <div class="tc-icon">🏥</div>
+      <div class="tc-name">Digital Health & MedTech</div>
+      <div class="tc-desc">AI in medicine, remote care, diagnostics, ophthalmology startups</div>
+      <div class="tc-count" style="color:var(--coral);">1 research note</div>
+    </div>
+    <div class="topic-card">
+      <div class="tc-icon">💸</div>
+      <div class="tc-name">VC Fundamentals</div>
+      <div class="tc-desc">Term sheets, fund mechanics, portfolio strategy, LP/GP dynamics</div>
+      <div class="tc-count" style="color:var(--purple);">Building</div>
+    </div>
+    <div class="topic-card">
+      <div class="tc-icon">🤖</div>
+      <div class="tc-name">AI & Technology</div>
+      <div class="tc-desc">Daily AI news, product launches, big picture trends</div>
+      <div class="tc-count" style="color:var(--sky);">Daily briefing coming</div>
+    </div>
+    <div class="topic-card">
+      <div class="tc-icon">🧠</div>
+      <div class="tc-name">Mental Health & Psychology</div>
+      <div class="tc-desc">Research, therapy models, innovation in mental healthcare</div>
+      <div class="tc-count" style="color:var(--green);">Personal + professional</div>
+    </div>
+    <div class="topic-card">
+      <div class="tc-icon">📚</div>
+      <div class="tc-name">Books</div>
+      <div class="tc-desc">Audiobooks on walks · Morning 10 pages · Summaries</div>
+      <div class="tc-count" style="color:var(--gold);">Format TBD — tell me what to read!</div>
+    </div>
+    <div class="topic-card" style="border-style:dashed;opacity:0.5;cursor:pointer;" onclick="document.getElementById('topic-modal').classList.remove('hide')">
+      <div class="tc-icon">+</div>
+      <div class="tc-name" style="color:var(--muted);">Add Topic</div>
+      <div class="tc-desc">What else do you want to learn?</div>
+    </div>
+  </div>
+
+  <div class="sd">Research Mode</div>
+  <div class="card">
+    <div style="font-size:0.83rem;color:var(--dim);line-height:1.8;">
+      Just say: <strong style="color:var(--text)">"Research [topic] for me"</strong> — and Terra does a deep dive. Ophthalmology markets, VC terms, health questions, MBA programs, anything. You used it today for eye surgery. 🔬
+    </div>
+  </div>
+</div>
+
+<!-- ── PEOPLE ──────────────────────────────────────────── -->
+<div class="sec" id="sec-people">
+  <div class="ph ph-row">
+    <div><h1>My People 👥</h1><p>Your personal CRM — context, history, commitments</p></div>
+    <button class="add-btn" style="background:linear-gradient(135deg,var(--pink),var(--purple));" onclick="document.getElementById('person-modal').classList.remove('hide')">+ Add</button>
+  </div>
+  <div class="gauto" id="people-grid"></div>
+</div>
+
+<!-- ── TASKS ──────────────────────────────────────────── -->
+<div class="sec" id="sec-tasks">
+  <div class="ph ph-row">
+    <div><h1>Tasks ✅</h1><p>Everything open — sorted by area</p></div>
+    <button class="add-btn" style="background:linear-gradient(135deg,var(--coral),var(--gold));" onclick="document.getElementById('task-modal').classList.remove('hide')">+ Add</button>
+  </div>
+  <div class="tabs" id="task-tabs">
+    <button class="tab on" style="background:linear-gradient(135deg,var(--coral),var(--gold));" onclick="ft('all',this)">All</button>
+    <button class="tab" onclick="ft('GMAT',this)">🎯 GMAT</button>
+    <button class="tab" onclick="ft('Stanford',this)">🎓 Stanford</button>
+    <button class="tab" onclick="ft('JJDC',this)">💼 JJDC</button>
+    <button class="tab" onclick="ft('English',this)">🇬🇧 English</button>
+    <button class="tab" onclick="ft('Health',this)">💚 Health</button>
+    <button class="tab" onclick="ft('Personal',this)">🌿 Personal</button>
+    <button class="tab" onclick="ft('Greece',this)">🌊 Greece</button>
+  </div>
+  <div class="tl" id="all-tasks"></div>
+</div>
+
+<!-- ── AGENTS ──────────────────────────────────────────── -->
+<div class="sec" id="sec-agents">
+  <div class="ph"><h1>Agent Park 🤖</h1><p>Your team</p></div>
+  <div class="gauto">
+    <div class="card" style="border-color:rgba(0,184,148,0.3);border-width:1.5px;">
+      <div style="font-size:1.5rem;margin-bottom:10px;">🌱</div>
+      <div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">Terra</div>
+      <div style="font-size:0.73rem;color:var(--green);font-weight:700;margin-bottom:10px;">● Active — Primary</div>
+      <div style="font-size:0.78rem;color:var(--dim);line-height:1.7;">GMAT · English · Research · Health · People · Calendar · Memory · Everything</div>
+    </div>
+    ${['🏋️|GMAT Drill|Intensive practice sessions','🇬🇧|English Coach|Conversation + vocab','🔬|Research|Deep dive any topic','✍️|Essay Writer|Stanford essays in your voice','📅|Scheduler|Calendar + accountability'].map(a=>{
+      const[i,n,d]=a.split('|');
+      return `<div class="card" style="opacity:0.4;border-style:dashed;cursor:default;"><div style="font-size:1.5rem;margin-bottom:10px;">${i}</div><div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;color:var(--muted);">${n}</div><div style="font-size:0.73rem;color:var(--muted);margin-bottom:10px;">Coming soon</div><div style="font-size:0.78rem;color:var(--muted);">${d}</div></div>`;
+    }).join('')}
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODALS -->
+<div class="overlay hide" id="task-modal">
+  <div class="modal"><h3>Add Task</h3>
+    <div class="fg"><label>What needs to happen?</label><input id="ti" placeholder="Task description..."/></div>
+    <div class="fg"><label>Area</label><select id="ta"><option>GMAT</option><option>Stanford</option><option>JJDC</option><option>English</option><option>Health</option><option>Personal</option><option>Greece</option><option>Growth</option></select></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="document.getElementById('task-modal').classList.add('hide')">Cancel</button><button class="btn btn-p" onclick="addTask()">Add Task</button></div>
+  </div>
+</div>
+
+<div class="overlay hide" id="person-modal">
+  <div class="modal"><h3>Add Person</h3>
+    <div class="fg"><label>Name</label><input id="pn" placeholder="Name"/></div>
+    <div class="fg"><label>Role / Context</label><input id="pr" placeholder="e.g. Life coach, friend, investor"/></div>
+    <div class="fg"><label>Emoji</label><input id="pe" placeholder="👤" maxlength="4"/></div>
+    <div class="fg"><label>Notes</label><textarea id="pp" placeholder="Key context, commitments, what you discussed..."></textarea></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="document.getElementById('person-modal').classList.add('hide')">Cancel</button><button class="btn btn-p" onclick="addPerson()">Save</button></div>
+  </div>
+</div>
+
+<div class="overlay hide" id="insight-modal">
+  <div class="modal"><h3>Add Coaching Insight</h3>
+    <div class="fg"><label>Coach</label><select id="ic"><option>Michal Ziv</option><option>Alan Cahn</option><option>Self-reflection</option></select></div>
+    <div class="fg"><label>Insight</label><textarea id="ii" placeholder="What did you learn or realize?"></textarea></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="document.getElementById('insight-modal').classList.add('hide')">Cancel</button><button class="btn btn-p" onclick="addInsight()">Save</button></div>
+  </div>
+</div>
+
+<div class="overlay hide" id="topic-modal">
+  <div class="modal"><h3>Add Learning Topic</h3>
+    <div class="fg"><label>Topic name</label><input id="tn" placeholder="e.g. Behavioral Finance"/></div>
+    <div class="fg"><label>Description</label><input id="td" placeholder="What do you want to learn?"/></div>
+    <div class="fg"><label>Emoji</label><input id="te" placeholder="📖" maxlength="4"/></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="document.getElementById('topic-modal').classList.add('hide')">Cancel</button><button class="btn btn-p" onclick="addTopic()">Add Topic</button></div>
+  </div>
+</div>
+
+<script>
+// PWA
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+
+// DATA
+const AC={GMAT:['var(--coral)','var(--gold)'],Stanford:['var(--sky)','var(--teal)'],JJDC:['var(--purple)','var(--pink)'],English:['var(--gold)','var(--orange)'],Health:['var(--green)','var(--teal)'],Personal:['var(--teal)','var(--sky)'],Greece:['var(--sky)','var(--teal)'],Growth:['var(--teal)','var(--sky)']};
+const AE={GMAT:'🎯',Stanford:'🎓',JJDC:'💼',English:'🇬🇧',Health:'💚',Personal:'🌿',Greece:'🌊',Growth:'🌱'};
+
+let tasks=[
+  {id:1,t:'Complete Weekly Planning with Terra',a:'Personal',done:false},
+  {id:2,t:'Decide on Passover plans',a:'Personal',done:false},
+  {id:3,t:'Book Greece boat — ASAP (summer filling fast!)',a:'Greece',done:false},
+  {id:4,t:'Confirm Greece headcount + dates',a:'Greece',done:false},
+  {id:5,t:'Follow up with Edna (catching up)',a:'JJDC',done:false},
+  {id:6,t:'English Day 2 lesson tomorrow morning',a:'English',done:false},
+  {id:7,t:'2 RC passages + 4 CR questions tomorrow',a:'GMAT',done:false},
+  {id:8,t:'Brainstorm Stanford "What matters most" essay',a:'Stanford',done:false},
+  {id:9,t:'Send Haggadah photos to Bodhi',a:'Personal',done:false},
+  {id:10,t:'3 workouts this week',a:'Health',done:false},
+  {id:11,t:'Take vitamins daily (no Vit C with Attent!)',a:'Health',done:false},
+  {id:12,t:'Export Quizlet deck and send to Terra',a:'English',done:false},
+];
+
+let people=[
+  {name:'Michael',role:'Husband · CEO Clarity · Stanford alum',emoji:'💙',last:'Today',notes:'Deeply supportive. Built Terra for Hanna. Game of Life framework together. CEO of Clarity.'},
+  {name:'Michal Ziv',role:'Life Coach',emoji:'🌿',last:'This week',notes:'Weekly sessions. Personal development and clarity work.'},
+  {name:'Alan Cahn',role:'Executive Coach',emoji:'🧭',last:'Recently',notes:'Deep trust. Occasional sessions for big decisions.'},
+  {name:'Lurean',role:'GMAT Verbal Teacher',emoji:'📚',last:'This week',notes:'2x/week sessions. Started Feb 2026. Verbal focus.'},
+  {name:'Tzachi',role:'GMAT Quant/DI Teacher',emoji:'🔢',last:'Recently',notes:'Long-term relationship. Quant and DI work.'},
+  {name:'Edna',role:'Investor at JJDC',emoji:'💼',last:'Today',notes:'Working relationship — growth through friction. 1.5h meeting today. Follow up needed.'},
+  {name:'Gilad',role:'VP at JJDC',emoji:'🤝',last:'Today (standup)',notes:'Former main collaborator. Trusted Hanna fully. Relationship shifting now she is part-time.'},
+  {name:'Amir Blatt',role:'Investor at JJDC',emoji:'🔬',last:'Today',notes:'First real 1:1 today. 1.5h. Getting to know each other.'},
+];
+
+let taskFilter='all';
+
+// NAV
+function go(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+  renderAll();
+}
+
+// TASK ROW
+function tRow(t){
+  const [c1,c2]=AC[t.a]||['var(--muted)','var(--muted)'];
+  const e=AE[t.a]||'📌';
+  return `<div class="ti ${t.done?'done':''}" id="ti-${t.id}">
+    <div class="tcb ${t.done?'done':''}" onclick="toggleT(${t.id})"></div>
+    <div style="flex:1;">
+      <div class="tt ${t.done?'done':''}">${t.t}</div>
+      <div class="ta">${e} <span style="background:linear-gradient(135deg,${c1},${c2});-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;">${t.a}</span></div>
+    </div>
+  </div>`;
+}
+
+function renderTasks(){
+  const el=document.getElementById('all-tasks');
+  if(el){
+    const f=taskFilter==='all'?tasks:tasks.filter(t=>t.a===taskFilter);
+    el.innerHTML=f.map(tRow).join('');
+  }
+  ['GMAT','Stanford','JJDC','Growth'].forEach(area=>{
+    const sel=document.getElementById(area.toLowerCase()+'-tasks');
+    if(sel){
+      const at=tasks.filter(t=>t.a===area&&!t.done);
+      sel.innerHTML=at.length?at.map(tRow).join(''):'<div style="font-size:0.82rem;color:var(--muted);padding:8px 0;">Nothing open ✨</div>';
+    }
+  });
+  const ov=document.getElementById('overview-focus');
+  if(ov){
+    const open=tasks.filter(t=>!t.done).slice(0,5);
+    ov.innerHTML=`<div class="tl">${open.map(tRow).join('')}</div>`;
+  }
+}
+
+function toggleT(id){const t=tasks.find(t=>t.id===id);if(t)t.done=!t.done;renderAll();}
+
+function ft(f,btn){
+  taskFilter=f;
+  document.querySelectorAll('.tab').forEach(b=>{
+    b.classList.remove('on');
+    b.style.background='none';
+    b.style.color='var(--dim)';
+  });
+  if(btn){
+    btn.classList.add('on');
+    const [c1,c2]=AC[f]||['var(--coral)','var(--gold)'];
+    btn.style.background=`linear-gradient(135deg,${c1},${c2})`;
+    btn.style.color='white';
+    btn.style.borderColor='transparent';
+  }
+  renderTasks();
+}
+
+function addTask(){
+  const t=document.getElementById('ti').value.trim();
+  if(!t)return;
+  tasks.push({id:Date.now(),t,a:document.getElementById('ta').value,done:false});
+  document.getElementById('ti').value='';
+  document.getElementById('task-modal').classList.add('hide');
+  renderAll();
+}
+
+// PEOPLE
+function renderPeople(){
+  const el=document.getElementById('people-grid');
+  if(!el)return;
+  el.innerHTML=people.map(p=>`
+    <div class="person-card">
+      <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;">
+        <div class="pa" style="background:var(--bg);">${p.emoji}</div>
+        <div><div class="pname">${p.name}</div><div class="prole">${p.role}</div></div>
+      </div>
+      <div class="pnotes">${p.notes}</div>
+      <div class="plast">Last contact: ${p.last}</div>
+    </div>`).join('') +
+    `<div class="person-card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:140px;cursor:pointer;opacity:0.4;" onclick="document.getElementById('person-modal').classList.remove('hide')">
+      <div style="text-align:center;font-size:0.85rem;color:var(--muted);">
+        <div style="font-size:1.5rem;margin-bottom:6px;">+</div>Add person
+      </div>
+    </div>`;
+}
+
+function addPerson(){
+  const name=document.getElementById('pn').value.trim();
+  if(!name)return;
+  people.push({name,role:document.getElementById('pr').value,emoji:document.getElementById('pe').value||'👤',last:'Just added',notes:document.getElementById('pp').value});
+  ['pn','pr','pe','pp'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('person-modal').classList.add('hide');
+  renderPeople();
+}
+
+function addInsight(){
+  const text=document.getElementById('ii').value.trim();
+  if(!text)return;
+  const coach=document.getElementById('ic').value;
+  const el=document.getElementById('growth-insights');
+  const div=document.createElement('div');
+  div.className='growth-session';
+  div.innerHTML=`<div class="gs-coach">${coach}</div><div class="gs-insight">${text}</div>`;
+  el.insertBefore(div,el.firstChild);
+  document.getElementById('ii').value='';
+  document.getElementById('insight-modal').classList.add('hide');
+}
+
+function addTopic(){
+  const name=document.getElementById('tn').value.trim();
+  if(!name)return;
+  const emoji=document.getElementById('te').value||'📖';
+  const desc=document.getElementById('td').value;
+  const grid=document.getElementById('topics-grid');
+  const last=grid.lastElementChild;
+  const div=document.createElement('div');
+  div.className='topic-card';
+  div.innerHTML=`<div class="tc-icon">${emoji}</div><div class="tc-name">${name}</div><div class="tc-desc">${desc}</div><div class="tc-count" style="color:var(--coral);">New</div>`;
+  grid.insertBefore(div,last);
+  ['tn','td','te'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('topic-modal').classList.add('hide');
+}
+
+function logHours(){
+  const h=prompt('Hours worked today (e.g. 2.5):');
+  if(!h)return;
+  const row=document.querySelector('#monthly-hours .month-row');
+  if(row){
+    const current=parseFloat(row.querySelector('.mr-val').textContent)||0;
+    const newVal=current+parseFloat(h);
+    row.querySelector('.mr-val').textContent=newVal+'h';
+    row.querySelector('.mr-bar-fill').style.width=Math.min(newVal/84*100,100)+'%';
+  }
+}
+
+function renderAll(){renderTasks();renderPeople();}
+renderAll();
+</script>
+</body>
+</html>
