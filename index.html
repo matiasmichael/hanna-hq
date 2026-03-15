@@ -9,6 +9,22 @@
 <link rel="manifest" href="/manifest.json"/>
 <title>Hanna's HQ ☀️</title>
 <style>
+#pin-screen{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#FFF3DC 0%,#FFE5B4 40%,#FFD4A3 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;}
+#pin-screen.gone{display:none;}
+.pin-logo{font-size:3.5rem;margin-bottom:4px;}
+.pin-title{font-size:1.4rem;font-weight:900;color:#1A2540;letter-spacing:-0.3px;}
+.pin-sub{font-size:0.85rem;color:#7A8BA0;margin-top:-16px;}
+.pin-dots{display:flex;gap:14px;margin:8px 0;}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,0.15);background:transparent;transition:all 0.2s;}
+.pin-dot.filled{background:linear-gradient(135deg,#FF6B6B,#FDCB6E);border-color:transparent;}
+.pin-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.pk{width:72px;height:72px;border-radius:20px;border:none;background:white;box-shadow:0 4px 16px rgba(0,0,0,0.08);font-size:1.3rem;font-weight:700;color:#1A2540;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;}
+.pk:active{transform:scale(0.92);box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+.pk.del{font-size:1rem;color:#A0AEC0;}
+.pk.empty{background:transparent;box-shadow:none;cursor:default;}
+.pin-error{color:#FF6B6B;font-size:0.82rem;font-weight:600;height:20px;text-align:center;}
+</style>
+<style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -205,6 +221,34 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:200px;backgro
 </style>
 </head>
 <body>
+<!-- PIN SCREEN -->
+<div id="pin-screen">
+  <div class="pin-logo">🌊</div>
+  <div class="pin-title">Hanna's HQ</div>
+  <div class="pin-sub">Enter your PIN</div>
+  <div class="pin-dots">
+    <div class="pin-dot" id="d0"></div>
+    <div class="pin-dot" id="d1"></div>
+    <div class="pin-dot" id="d2"></div>
+    <div class="pin-dot" id="d3"></div>
+  </div>
+  <div class="pin-error" id="pin-err"></div>
+  <div class="pin-keypad">
+    <button class="pk" onclick="pinKey('1')">1</button>
+    <button class="pk" onclick="pinKey('2')">2</button>
+    <button class="pk" onclick="pinKey('3')">3</button>
+    <button class="pk" onclick="pinKey('4')">4</button>
+    <button class="pk" onclick="pinKey('5')">5</button>
+    <button class="pk" onclick="pinKey('6')">6</button>
+    <button class="pk" onclick="pinKey('7')">7</button>
+    <button class="pk" onclick="pinKey('8')">8</button>
+    <button class="pk" onclick="pinKey('9')">9</button>
+    <button class="pk empty"></button>
+    <button class="pk" onclick="pinKey('0')">0</button>
+    <button class="pk del" onclick="pinDel()">⌫</button>
+  </div>
+</div>
+
 <div class="app">
 
 <!-- SIDEBAR -->
@@ -737,6 +781,40 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:200px;backgro
 </div>
 
 <script>
+// PIN
+const PIN='0700';
+let pinEntry='';
+function checkPin(){
+  if(sessionStorage.getItem('hq_unlocked')==='1'){
+    document.getElementById('pin-screen').classList.add('gone');
+  }
+}
+function pinKey(k){
+  if(pinEntry.length>=4)return;
+  pinEntry+=k;
+  document.getElementById('d'+(pinEntry.length-1)).classList.add('filled');
+  if(pinEntry.length===4){
+    if(pinEntry===PIN){
+      sessionStorage.setItem('hq_unlocked','1');
+      setTimeout(()=>document.getElementById('pin-screen').classList.add('gone'),200);
+    } else {
+      document.getElementById('pin-err').textContent='Wrong PIN — try again';
+      setTimeout(()=>{
+        pinEntry='';
+        for(let i=0;i<4;i++) document.getElementById('d'+i).classList.remove('filled');
+        document.getElementById('pin-err').textContent='';
+      },800);
+    }
+  }
+}
+function pinDel(){
+  if(!pinEntry.length)return;
+  pinEntry=pinEntry.slice(0,-1);
+  document.getElementById('d'+pinEntry.length).classList.remove('filled');
+  document.getElementById('pin-err').textContent='';
+}
+checkPin();
+
 // PWA
 if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 
